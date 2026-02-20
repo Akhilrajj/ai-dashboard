@@ -1,0 +1,12 @@
+<div class="dashboard-page">
+  <app-prompt-input #promptInput></app-prompt-input>
+  <app-widget-host
+    (editWidget)="onEditWidget($event)"
+    (suggestion)="onSuggestion($event)"
+  ></app-widget-host>
+</div>
+
+<app-widget-config-panel
+  [widget]="editingWidget()"
+  (close)="editingWidget.set(null)"
+></app-widget-config-panel>

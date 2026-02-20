@@ -1,0 +1,60 @@
+<aside class="sidebar" [class.collapsed]="collapsed()">
+  <div class="sidebar-header">
+    <h3 class="sidebar-title">Dashboards</h3>
+    <button class="collapse-btn" (click)="collapsed.set(!collapsed())">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        @if (collapsed()) {
+          <polyline points="9 18 15 12 9 6"></polyline>
+        } @else {
+          <polyline points="15 18 9 12 15 6"></polyline>
+        }
+      </svg>
+    </button>
+  </div>
+
+  @if (!collapsed()) {
+    <div class="sidebar-content" @fadeIn>
+      <button class="new-dashboard-btn" (click)="createDashboard()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        New Dashboard
+      </button>
+
+      <div class="dashboard-list" @listStagger>
+        @for (dashboard of dashboardService.allDashboards(); track dashboard.id) {
+          <div
+            class="dashboard-item"
+            [class.active]="dashboard.id === dashboardService.activeDashboard()?.id"
+            (click)="dashboardService.switchDashboard(dashboard.id)"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span class="dashboard-item-name">{{ dashboard.name }}</span>
+            <span class="widget-count">{{ dashboard.widgets.length }}</span>
+
+            @if (dashboardService.allDashboards().length > 1) {
+              <button class="delete-btn" (click)="deleteDashboard($event, dashboard.id)" title="Delete">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="footer-info">
+          <span class="version">v1.0.0</span>
+        </div>
+      </div>
+    </div>
+  }
+</aside>

@@ -1,0 +1,25 @@
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        @for (col of config.columns; track col.field) {
+          <th (click)="sortBy(col.field)" [class.sorted]="sortField() === col.field">
+            {{ col.header }}
+            @if (sortField() === col.field) {
+              <span class="sort-arrow">{{ sortDirection() === 'asc' ? '↑' : '↓' }}</span>
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sortedData(); track $index) {
+        <tr>
+          @for (col of config.columns; track col.field) {
+            <td>{{ row[col.field] }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

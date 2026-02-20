@@ -1,0 +1,63 @@
+<div class="widget-host-container">
+  @if (widgets().length === 0) {
+    <div class="empty-state">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+      </svg>
+      <h3>No widgets yet</h3>
+      <p>Enter a prompt above to generate your dashboard</p>
+      <div class="suggestion-chips">
+        <button class="suggestion" (click)="useSuggestion('Create revenue chart and users table')">
+          Revenue chart + users table
+        </button>
+        <button class="suggestion" (click)="useSuggestion('Show KPI stats, sales chart, and product data table')">
+          KPIs + sales chart + product table
+        </button>
+        <button class="suggestion" (click)="useSuggestion('Create a pie chart of market distribution')">
+          Market distribution pie chart
+        </button>
+      </div>
+    </div>
+  } @else {
+    <gridster [options]="gridsterOptions">
+      @for (widget of widgets(); track widget.id) {
+        <gridster-item [item]="toGridsterItem(widget)" @widgetEnterLeave>
+          <div class="widget-card">
+            <div class="widget-header">
+              <h4 class="widget-title">{{ widget.title }}</h4>
+              <div class="widget-actions">
+                <button class="widget-action-btn" (click)="onEditWidget(widget)" title="Edit">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                  </svg>
+                </button>
+                <button class="widget-action-btn delete" (click)="onDeleteWidget(widget)" title="Delete">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="widget-body">
+              @switch (widget.type) {
+                @case ('chart') {
+                  <app-chart-widget [config]="$any(widget.config)"></app-chart-widget>
+                }
+                @case ('table') {
+                  <app-table-widget [config]="$any(widget.config)"></app-table-widget>
+                }
+                @case ('stat') {
+                  <app-stat-widget [config]="$any(widget.config)"></app-stat-widget>
+                }
+              }
+            </div>
+          </div>
+        </gridster-item>
+      }
+    </gridster>
+  }
+</div>
